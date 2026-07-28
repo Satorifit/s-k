@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7 Reasons Why Sophia Should Give Kyle a Chance</title>
+<style>
+  :root {
+    --cream: #fdf6ee;
+    --ink: #2d2420;
+    --rose: #e75f6b;
+    --rose-dark: #c94955;
+    --peach: #f7c59f;
+    --soft: #8a7a70;
+    --card: #ffffff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+  .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+
+  /* Hero */
+  .hero {
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 48px 24px;
+    position: relative;
+    background: radial-gradient(ellipse at 50% 0%, #ffe9dd 0%, var(--cream) 65%);
+  }
+  .eyebrow {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 12px;
+    color: var(--rose);
+    font-weight: 700;
+    margin-bottom: 20px;
+    animation: fadeUp 0.8s ease both;
+  }
+  h1 {
+    font-size: clamp(38px, 7vw, 76px);
+    line-height: 1.08;
+    max-width: 850px;
+    font-weight: 600;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+  h1 em { color: var(--rose); font-style: italic; }
+  .subtitle {
+    margin-top: 24px;
+    font-size: clamp(16px, 2.5vw, 20px);
+    color: var(--soft);
+    max-width: 560px;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .hero-cta {
+    margin-top: 40px;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+  .stats {
+    display: flex;
+    gap: 36px;
+    margin-top: 56px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 0.8s 0.6s ease both;
+  }
+  .stat { text-align: center; }
+  .stat .num {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--rose);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  .stat .label { font-size: 13px; color: var(--soft); font-family: -apple-system, sans-serif; }
+  .scroll-hint {
+    position: absolute;
+    bottom: 24px;
+    font-size: 13px;
+    color: var(--soft);
+    font-family: -apple-system, sans-serif;
+    animation: bob 2s ease-in-out infinite;
+  }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Floating hearts */
+  .heart {
+    position: absolute;
+    color: var(--rose);
+    opacity: 0.12;
+    user-select: none;
+    pointer-events: none;
+    animation: floaty linear infinite;
+  }
+  @keyframes floaty {
+    from { transform: translateY(15vh) rotate(0deg); }
+    to { transform: translateY(-110vh) rotate(30deg); }
+  }
+
+  /* Reasons */
+  .reasons {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 80px 24px 40px;
+  }
+  .section-title {
+    text-align: center;
+    font-size: clamp(26px, 4vw, 38px);
+    margin-bottom: 12px;
+  }
+  .section-sub {
+    text-align: center;
+    color: var(--soft);
+    margin-bottom: 56px;
+    font-size: 16px;
+  }
+  .reason {
+    background: var(--card);
+    border: 1px solid #f0e4d8;
+    border-radius: 20px;
+    padding: 32px 36px;
+    margin-bottom: 24px;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    box-shadow: 0 2px 10px rgba(45, 36, 32, 0.04);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease;
+  }
+  .reason.visible { opacity: 1; transform: translateY(0); }
+  .reason:hover {
+    box-shadow: 0 10px 30px rgba(231, 95, 107, 0.13);
+    transform: translateY(-3px);
+  }
+  .reason-num {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--rose), #f0876f);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 700;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    box-shadow: 0 4px 12px rgba(231, 95, 107, 0.3);
+  }
+  .reason h3 { font-size: 21px; margin-bottom: 8px; }
+  .reason p { color: #5c4f47; font-size: 16px; }
+  .fine { font-size: 13px; color: var(--soft); font-style: italic; }
+
+  /* CTA */
+  .cta-section {
+    text-align: center;
+    padding: 60px 24px 40px;
+  }
+  .cta-section h2 { font-size: clamp(26px, 4vw, 38px); margin-bottom: 12px; }
+  .cta-section p { color: var(--soft); margin-bottom: 32px; }
+  .btn {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    padding: 16px 34px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+    margin: 6px;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--rose), #f0876f);
+    color: white;
+    box-shadow: 0 6px 20px rgba(231, 95, 107, 0.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 10px 28px rgba(231, 95, 107, 0.45); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--soft);
+    border: 2px solid #e5d5c8;
+  }
+  .btn-secondary:hover { border-color: var(--rose); color: var(--rose); }
+  #verdict {
+    margin-top: 28px;
+    font-size: 18px;
+    min-height: 56px;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+    transition: opacity 0.3s ease;
+  }
+  #verdict strong { color: var(--rose); }
+
+  footer {
+    text-align: center;
+    padding: 32px 24px 48px;
+    color: var(--soft);
+    font-size: 13px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  footer .heartline { color: var(--rose); font-size: 15px; margin-bottom: 6px; }
+
+  /* Confetti */
+  .confetti {
+    position: fixed;
+    top: -20px;
+    border-radius: 3px;
+    pointer-events: none;
+    z-index: 999;
+  }
+  @media (max-width: 560px) {
+    .reason { flex-direction: column; gap: 14px; padding: 26px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero" id="hero">
+  <div class="eyebrow">A Formal Proposal &middot; Exhibit A</div>
+  <h1>7 Reasons Why Sophia Should Give <em>Kyle</em> a Chance</h1>
+  <p class="subtitle">Seven documented reasons. Zero games. One very hopeful Kyle.</p>
+  <div class="hero-cta">
+    <button class="btn btn-primary" onclick="document.getElementById('reasons').scrollIntoView()">Review the Evidence</button>
+  </div>
+  <div class="stats sans">
+    <div class="stat"><div class="num">7</div><div class="label">compelling reasons</div></div>
+    <div class="stat"><div class="num">6'2"</div><div class="label">of verified height</div></div>
+    <div class="stat"><div class="num">0</div><div class="label">red flags detected*<br><span class="fine">*self-reported</span></div></div>
+  </div>
+  <div class="scroll-hint">scroll for the good stuff ↓</div>
+</section>
+
+<section class="reasons" id="reasons">
+  <h2 class="section-title">The Evidence</h2>
+  <p class="section-sub">All facts verified. Reviewed by an independent panel (Kyle).</p>
+
+  <div class="reason">
+    <div class="reason-num">1</div>
+    <div>
+      <h3>He built you an entire website.</h3>
+      <p>Some people send a "wyd" text. Kyle shipped a whole landing page. This is a man who sees something worth pursuing and takes it seriously. Now imagine that energy pointed at planning a date.</p>
+    </div>
+  </div>
+
+  <div class="reason">
+    <div class="reason-num">2</div>
+    <div>
+      <h3>He's 6'2". Just saying.</h3>
+      <p>Is height a personality trait? No. Is it extremely convenient for concerts, top shelves, and finding him in any crowd? Absolutely. Wear the heels. It will never be a conversation.</p>
+    </div>
+  </div>
+
+  <div class="reason">
+    <div class="reason-num">3</div>
+    <div>
+      <h3>He runs businesses. Plural.</h3>
+      <p>Not "has an idea for an app" — actual businesses. The man has ambition, follow-through, and spreadsheets, yet somehow still found time to build a website about you. Priorities: correct.</p>
+    </div>
+  </div>
+
+  <div class="reason">
+    <div class="reason-num">4</div>
+    <div>
+      <h3>He trains MMA. He's also a complete softie.</h3>
+      <p>Can technically fight; chooses to hold doors. You'll never carry anything heavy again, and walking to the car at night stops being a thing you think about. The only opponent he taps out to? You.</p>
+    </div>
+  </div>
+
+  <div class="reason">
+    <div class="reason-num">5</div>
+    <div>
+      <h3>No games. He texts back.</h3>
+      <p>Replies like an adult, listens like a professional. Mention a song, a snack, a thing you're stressed about — once — and it resurfaces at exactly the right moment. Revolutionary in this economy.</p>
+    </div>
+  </div>
+
+  <div class="reason">
+    <div class="reason-num">6</div>
+    <div>
+      <h3>The last fry is yours. Always.</h3>
+      <p>Also the good onion ring, the bigger half, and the jacket when it's cold. Scientists agree: this is the single strongest predictor of long-term potential.</p>
+    </div>
+  </div>
+
+  <div class="reason">
+    <div class="reason-num">7</div>
+    <div>
+      <h3>Worst case? A fun story. Best case? Everything.</h3>
+      <p>One coffee with a 6'2" entrepreneur who trains MMA and already thinks you're the most interesting person alive. Downside: a pleasant hour. Upside: unlimited. Take the trade.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2>The jury has heard the evidence.</h2>
+  <p>Your verdict, Sophia?</p>
+  <button class="btn btn-primary" id="yesBtn" onclick="sayYes()">Okay, one chance</button>
+  <button class="btn btn-secondary" id="moreBtn" onclick="moreConvincing()">I need more convincing</button>
+  <div id="verdict"></div>
+</section>
+
+<footer>
+  <div class="heartline">&hearts;</div>
+  Made with hope (and HTML) by Kyle &middot; No pressure. Okay, slight pressure.
+</footer>
+
+<script>
+  // Floating hearts in hero
+  (function () {
+    const hero = document.getElementById('hero');
+    for (let i = 0; i < 12; i++) {
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.textContent = '♥';
+      h.style.left = Math.random() * 100 + '%';
+      h.style.fontSize = (14 + Math.random() * 26) + 'px';
+      h.style.animationDuration = (9 + Math.random() * 14) + 's';
+      h.style.animationDelay = (-Math.random() * 20) + 's';
+      hero.appendChild(h);
+    }
+  })();
+
+  // Reveal reasons on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reason').forEach(r => observer.observe(r));
+
+  // "More convincing" bonus reasons
+  const bonusReasons = [
+    "<strong>Reason 8:</strong> 6'2\" means every photo together is automatically flattering. Physics.",
+    "<strong>Reason 9:</strong> He can open any jar in your home. Any jar. Zero hesitation.",
+    "<strong>Reason 10:</strong> Businessman by day, trains MMA by night, still answers texts in under five minutes. Time management of a champion.",
+    "<strong>Reason 11:</strong> He'll pretend your terrible movie pick was his idea all along.",
+    "<strong>Reason 12:</strong> He's running out of reasons but refuses to give up. Persistence!",
+    "Okay, that's genuinely all the reasons. But reason 1 through 7 were pretty good, right? &hearts;"
+  ];
+  let bonusIdx = 0;
+  function moreConvincing() {
+    const v = document.getElementById('verdict');
+    v.innerHTML = bonusReasons[Math.min(bonusIdx, bonusReasons.length - 1)];
+    bonusIdx++;
+    if (bonusIdx >= bonusReasons.length) {
+      document.getElementById('moreBtn').style.display = 'none';
+    }
+  }
+
+  // Yes button: confetti + message
+  function sayYes() {
+    const v = document.getElementById('verdict');
+    v.innerHTML = "<strong>Excellent choice.</strong> Kyle has been notified.*<br><span class='fine'>*He has not been notified. You'll have to tell him yourself — he can't wait to hear from you.</span>";
+    document.getElementById('yesBtn').textContent = "Best decision ever";
+    confettiBurst();
+  }
+
+  function confettiBurst() {
+    const colors = ['#e75f6b', '#f7c59f', '#f0876f', '#ffd166', '#ef8fb0', '#fff'];
+    for (let i = 0; i < 120; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      const size = 6 + Math.random() * 8;
+      c.style.width = size + 'px';
+      c.style.height = size * (0.6 + Math.random() * 0.8) + 'px';
+      c.style.background = colors[Math.floor(Math.random() * colors.length)];
+      c.style.left = Math.random() * 100 + 'vw';
+      document.body.appendChild(c);
+      const fall = 2200 + Math.random() * 2500;
+      const drift = (Math.random() - 0.5) * 200;
+      c.animate([
+        { transform: 'translate(0, 0) rotate(0deg)', opacity: 1 },
+        { transform: `translate(${drift}px, 105vh) rotate(${360 + Math.random() * 540}deg)`, opacity: 0.9 }
+      ], { duration: fall, easing: 'cubic-bezier(0.25, 0.4, 0.45, 1)' });
+      setTimeout(() => c.remove(), fall);
+    }
+  }
+</script>
+</body>
+</html>
